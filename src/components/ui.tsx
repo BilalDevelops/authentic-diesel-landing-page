@@ -134,7 +134,7 @@ export function BookButton({ variant = "gradient", size = "md", className = "", 
 export function CtaPair({
   callVariant = "gradient",
   bookVariant = "outline",
-  size = "md",
+  size = "xl",
   className = "",
 }: {
   callVariant?: Variant;
