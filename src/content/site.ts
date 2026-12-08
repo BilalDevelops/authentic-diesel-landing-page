@@ -301,21 +301,38 @@ export const dpfServices = [
 
 export type Review = {
   name: string;
-  city: string;
-  service: string;
-  /** ISO date, e.g. "2026-11-02" */
+  /** Reviewer line as Google shows it, e.g. "Local Guide · 22 reviews". Optional. */
+  meta?: string;
+  /** ISO date. Google only shows relative dates ("a month ago"), so this is the approximate month. */
   date: string;
   /** 1–5 */
   rating: number;
+  /** Copied word-for-word from Google. */
   quote: string;
 };
 
 /**
- * REAL customer reviews only (copy them from Google with permission).
- * Ships EMPTY on purpose: while empty, the page shows a "See our reviews on
- * Google" card instead. Never add sample or made-up testimonials.
+ * REAL customer reviews only, copied word-for-word from the Google Business
+ * Profile. When empty, the page shows a "See our reviews on Google" card
+ * instead. Never add sample or made-up testimonials.
  */
-export const reviews: Review[] = [];
+export const reviews: Review[] = [
+  {
+    name: "Lion Hearted K",
+    meta: "Local Guide · 22 reviews",
+    date: "2026-11-01",
+    rating: 5,
+    quote:
+      "Ken amazing! 2 years ago we dropped off our one way Uhaual and trailer he helped us be sure we securely dropped off everything and gave recommendations. 2 years later we picked up U-Haul and trailer for transport and he made sure we had everything we needed even though online the U-Haul booked our car transport at wrong location. He has been a huge help, he works hard and provides great services! 1000% recommend this place for truck services!",
+  },
+  {
+    name: "Connor Bales",
+    date: "2026-08-01",
+    rating: 5,
+    quote:
+      "Brandon took very good care of my truck. Ken was an excellent customer service specialist. As a man who loves his truck I would bring it back again. They saved me a lot of hassle as I was on vacation at time of service.",
+  },
+];
 
 /* -------------------------------------------------------------------------- */
 /*  FAQ (renders on the page AND as FAQPage JSON-LD)                          */

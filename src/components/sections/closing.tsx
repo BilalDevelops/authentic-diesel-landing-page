@@ -3,7 +3,6 @@ import { ChevronDown, MapPin, Navigation, Phone } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa6";
 import { business, faqs, fullAddress, images, navLinks, serviceAreas, services, socials } from "@/content/site";
 import { BookButton, CallButton, CheckItem, SectionHeading } from "@/components/ui";
-import { MapFacade } from "@/components/map-facade";
 
 /* ------------------------------- 13. Service area -------------------------- */
 
@@ -47,7 +46,15 @@ export function ServiceArea() {
           </div>
         </div>
 
-        <MapFacade />
+        <Image
+          src="/Pensacola%20Gulf%20Coast%20Service%20Map.png"
+          alt="Diesel repair service area map of Pensacola, FL and Northwest Florida"
+          width={1448}
+          height={1086}
+          loading="lazy"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="h-auto w-full rounded-2xl border border-slate-200 shadow-[var(--shadow-lift)]"
+        />
       </div>
     </section>
   );

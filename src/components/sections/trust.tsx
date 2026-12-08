@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Quote, Star } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import {
   GOOGLE_REVIEWS_URL,
@@ -30,25 +30,42 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function ReviewCard({ review }: { review: Review }) {
+const AVATAR_COLORS = ["bg-brand", "bg-cta", "bg-emerald-600", "bg-amber-500", "bg-violet-600"];
+
+function ReviewCard({ review, index }: { review: Review; index: number }) {
   const date = new Date(`${review.date}T12:00:00Z`).toLocaleDateString("en-US", {
-    month: "long",
+    month: "short",
     year: "numeric",
     timeZone: "UTC",
   });
   return (
-    <li className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)]">
-      <Stars rating={review.rating} />
-      <blockquote className="mt-4 grow leading-relaxed text-slate-700">&ldquo;{review.quote}&rdquo;</blockquote>
-      <div className="mt-5 border-t border-slate-100 pt-4">
-        <p className="font-display text-lg font-bold text-navy uppercase">{review.name}</p>
-        <p className="text-sm text-slate-600">
-          {review.city} Â· {review.service}
-        </p>
-        <p className="mt-1 text-xs text-slate-500">
-          <time dateTime={review.date}>{date}</time>
-        </p>
-      </div>
+    <li className="mb-6 break-inside-avoid">
+      <figure className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] sm:p-7">
+        <Quote aria-hidden="true" className="absolute -top-1 right-5 size-20 rotate-180 fill-mist text-mist" />
+
+        <figcaption className="relative flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className={`inline-flex size-12 shrink-0 items-center justify-center rounded-full font-display text-xl font-bold text-white ${AVATAR_COLORS[index % AVATAR_COLORS.length]}`}
+          >
+            {review.name.charAt(0)}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate font-semibold text-slate-900">{review.name}</span>
+            {review.meta ? <span className="block text-sm text-slate-500">{review.meta}</span> : null}
+          </span>
+          <FcGoogle aria-label="Google review" className="relative ml-auto size-6 shrink-0" />
+        </figcaption>
+
+        <div className="relative mt-4 flex items-center gap-3">
+          <Stars rating={review.rating} />
+          <time dateTime={review.date} className="text-sm text-slate-500">
+            {date}
+          </time>
+        </div>
+
+        <blockquote className="relative mt-3 leading-relaxed text-slate-700">{review.quote}</blockquote>
+      </figure>
     </li>
   );
 }
@@ -65,19 +82,42 @@ export function Reviews() {
         />
 
         {reviews.length > 0 ? (
-          <>
-            <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {reviews.map((r) => (
-                <ReviewCard key={`${r.name}-${r.date}`} review={r} />
-              ))}
-            </ul>
-            <p className="mt-8 text-center">
-              <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 font-semibold text-brand hover:underline">
-                <FcGoogle aria-hidden="true" className="size-5" /> Read more reviews on Google
+          <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-10">
+            {/* Summary panel */}
+            <div className="bg-signature-text relative isolate self-start overflow-hidden rounded-2xl p-8 text-center text-white shadow-[var(--shadow-lift)] lg:sticky lg:top-28 lg:text-left">
+              <div aria-hidden="true" className="bg-blueprint absolute inset-0 -z-10" />
+              <span className="inline-flex size-16 items-center justify-center rounded-full bg-white shadow-lg">
+                <FcGoogle aria-hidden="true" className="size-9" />
+              </span>
+              <p className="mt-5 font-display text-sm font-bold tracking-[0.2em] text-sky-300 uppercase">Google reviews</p>
+              <p className="mt-2 font-display text-4xl leading-none font-bold uppercase">5-Star Service</p>
+              <div className="mt-4 flex justify-center gap-1 lg:justify-start" role="img" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star key={i} aria-hidden="true" className="size-7 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <p className="mt-4 leading-relaxed text-slate-200">
+                Real reviews from our customers, copied word-for-word from our Google Business Profile.
+              </p>
+              <a
+                href={GOOGLE_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-white px-6 font-display text-lg font-bold tracking-wide text-navy uppercase transition hover:bg-mist"
+              >
+                <FcGoogle aria-hidden="true" className="size-5" />
+                Read All Reviews
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
-            </p>
-          </>
+            </div>
+
+            {/* Review cards (masonry columns keep long and short reviews tidy) */}
+            <ul className="-mb-6 md:columns-2 md:gap-6">
+              {reviews.map((r, i) => (
+                <ReviewCard key={`${r.name}-${r.date}`} review={r} index={i} />
+              ))}
+            </ul>
+          </div>
         ) : (
           <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-[var(--shadow-card)] sm:p-10">
             <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm">
